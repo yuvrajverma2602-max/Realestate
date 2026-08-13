@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScaleSpark AI Studio | Premium Automation</title>
+    <style>
+        /* --- CORE STYLES & VARIABLES --- */
+        :root {
+            --bg-color: #000000;
+            --surface-color: #0a0a0a;
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent: #ffffff;
+            --transition-smooth: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        /* --- LAYOUT & SECTIONS --- */
+        section {
+            padding: 10rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Minimal dark abstract gradient/texture */
+            background: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+            z-index: -1;
+            transform: scale(1);
+            transition: transform var(--transition-smooth);
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7.5rem);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        /* --- SERVICES GALLERY --- */
+        .section-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            position: relative;
+            cursor: pointer;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            transition: border-color 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .card-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+
+        /* --- ANIMATION UTILITIES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--surface-border);
+            font-size: 0.9rem;
+            letter-spacing: -0.01em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">ScaleSpark.ai.studio</div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <h1 class="reveal active">Intelligence.<br>Automated.</h1>
+        <p class="reveal delay-1 active">Deploying minimal aesthetic website design and autonomous AI support systems engineered to scale your business.</p>
+    </header>
+
+    <!-- ARCHITECTURE / SERVICES -->
+    <section>
+        <div class="section-header reveal">
+            <h2>The Infrastructure</h2>
+        </div>
+        
+        <div class="grid">
+            <!-- Service 1 -->
+            <div class="card reveal delay-1">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop" alt="Abstract Dark Glass">
+                </div>
+                <div class="card-info">
+                    <div class="card-title">Autonomous Support</div>
+                    <div class="card-desc">Intelligent AI agents operating 24/7. Resolve client queries, route tickets, and operate flawlessly without human intervention.</div>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="card reveal delay-2">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop" alt="Tech Nodes">
+                </div>
+                <div class="card-info">
+                    <div class="card-title">CRM Integrations</div>
+                    <div class="card-desc">Seamless synchronization across your entire tech stack. Automated pipelines that eliminate manual data entry entirely.</div>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="card reveal delay-3">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop" alt="Data Flow">
+                </div>
+                <div class="card-info">
+                    <div class="card-title">Business Registration Tracking</div>
+                    <div class="card-desc">Real-time scraping and automated tracking of business data. Predict trends and manage compliance effortlessly.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 ScaleSpark AI Studio. Engineered for scale. Minimal aesthetic design.</p>
+    </footer>
+
+    <!-- INTERACTIVITY & SCROLL ANIMATIONS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Scroll Reveal Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal:not(.hero .reveal)');
+            revealElements.forEach(el => observer.observe(el));
+
+            // 2. Subtle Parallax on Hero Background
+            const heroBg = document.getElementById('hero-bg');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                // Subtle zoom effect on scroll
+                heroBg.style.transform = `scale(${1 + scrolled * 0.0005})`;
+            });
+        });
+    </script>
+</body>
+</html>
+
